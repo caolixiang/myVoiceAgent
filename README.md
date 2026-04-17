@@ -4,15 +4,13 @@
 
 # LiveKit Agents Starter - Python
 
-A complete starter project for building voice AI apps with [LiveKit Agents for Python](https://github.com/livekit/agents) and [LiveKit Cloud](https://cloud.livekit.io/).
+A starter project for building Grok-powered voice AI apps with [LiveKit Agents for Python](https://github.com/livekit/agents), the [LiveKit xAI plugin](https://docs.livekit.io/agents/models/realtime/plugins/xai/), and [LiveKit Cloud](https://cloud.livekit.io/).
 
 The starter project includes:
 
-- A simple voice AI assistant, ready for extension and customization
-- A voice AI pipeline built on [LiveKit Inference](https://docs.livekit.io/agents/models/inference)
-  with [models](https://docs.livekit.io/agents/models) from OpenAI, Cartesia, and Deepgram. More than 50 other model providers are supported, including [Realtime models](https://docs.livekit.io/agents/models/realtime)
+- A simple voice AI assistant powered by the xAI Grok Voice Agent API, ready for extension and customization
+- A realtime voice setup built on the [LiveKit xAI plugin](https://docs.livekit.io/agents/models/realtime/plugins/xai/) for low-latency voice conversations with Grok
 - Eval suite based on the LiveKit Agents [testing & evaluation framework](https://docs.livekit.io/agents/start/testing/)
-- [LiveKit Turn Detector](https://docs.livekit.io/agents/logic/turns/turn-detector/) for contextually-aware speaker detection, with multilingual support
 - [Background voice cancellation](https://docs.livekit.io/transport/media/noise-cancellation/)
 - Deep session insights from LiveKit [Agent Observability](https://docs.livekit.io/deploy/observability/)
 - A Dockerfile ready for [production deployment to LiveKit Cloud](https://docs.livekit.io/deploy/agents/)
@@ -80,6 +78,9 @@ Sign up for [LiveKit Cloud](https://cloud.livekit.io/) then set up the environme
 - `LIVEKIT_URL`
 - `LIVEKIT_API_KEY`
 - `LIVEKIT_API_SECRET`
+- `XAI_API_KEY`
+
+You can optionally set `XAI_VOICE` to select a Grok voice. The app defaults to `Ara`.
 
 You can load the LiveKit environment automatically using the [LiveKit CLI](https://docs.livekit.io/intro/basics/cli/):
 
@@ -92,11 +93,7 @@ lk app env -w -d .env.local
 
 ## Run the agent
 
-Before your first run, you must download certain models such as [Silero VAD](https://docs.livekit.io/agents/logic/turns/vad/) and the [LiveKit turn detector](https://docs.livekit.io/agents/logic/turns/turn-detector/):
-
-```console
-uv run python src/agent.py download-files
-```
+Before your first run, make sure `XAI_API_KEY` is set in `.env.local`. You can also set `XAI_VOICE` to override the default `Ara` voice.
 
 Next, run this command to speak to your agent directly in your terminal:
 
@@ -157,6 +154,10 @@ This project is production-ready and includes a working `Dockerfile`. To deploy 
 ## Self-hosted LiveKit
 
 You can also self-host LiveKit instead of using LiveKit Cloud. See the [self-hosting](https://docs.livekit.io/transport/self-hosting/local/) guide for more information. If you choose to self-host, you'll need to also use [model plugins](https://docs.livekit.io/agents/models/#plugins) instead of LiveKit Inference and will need to remove the [LiveKit Cloud noise cancellation](https://docs.livekit.io/transport/media/noise-cancellation/) plugin.
+
+For a minimal single-VPS setup that runs `redis + livekit-server + livekit-sip` first and deploys the agent separately later, see [deploy/self-hosted/README.md](deploy/self-hosted/README.md).
+
+The self-hosted guide now includes a primary `Callcentric + LiveKit SIP` path for inbound and outbound PSTN calling, plus the older `Twilio Voice webhook / TwiML Bin -> LiveKit SIP` path as an inbound-only alternative.
 
 ## License
 

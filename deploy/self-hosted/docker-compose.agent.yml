@@ -1,0 +1,12 @@
+name: grok-agent
+
+services:
+  agent:
+    container_name: grok-agent
+    network_mode: host
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ../../.env.vps

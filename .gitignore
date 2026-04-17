@@ -1,6 +1,9 @@
 .env
 .env.*
 !.env.example
+!deploy/self-hosted/.env.vps.example
+.deploy.local
+livekit.toml
 .DS_Store
 __pycache__
 .idea

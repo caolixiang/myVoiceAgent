@@ -1,0 +1,9 @@
+{
+  "sip_trunk_id": "ST_replace_with_your_outbound_trunk_id",
+  "sip_call_to": "12135551234",
+  "room_name": "outbound-call-001",
+  "participant_identity": "callcentric-outbound-test",
+  "participant_name": "Outbound Callee",
+  "wait_until_answered": true,
+  "play_dialtone": true
+}

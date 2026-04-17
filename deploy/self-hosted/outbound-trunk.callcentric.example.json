@@ -1,0 +1,11 @@
+{
+  "trunk": {
+    "name": "callcentric-outbound-trunk",
+    "address": "sip.callcentric.net",
+    "numbers": [
+      "+12025550123"
+    ],
+    "authUsername": "1777YOURACCOUNT",
+    "authPassword": "replace-with-your-callcentric-sip-password"
+  }
+}

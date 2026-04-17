@@ -41,6 +41,75 @@ async def test_offers_assistance() -> None:
 
 
 @pytest.mark.asyncio
+async def test_replies_in_chinese() -> None:
+    """Evaluation of the agent's requirement to respond in Chinese."""
+    async with (
+        _llm() as llm,
+        AgentSession(llm=llm) as session,
+    ):
+        await session.start(Assistant())
+
+        result = await session.run(user_input="Hello, can you help me today?")
+
+        await (
+            result.expect.next_event()
+            .is_message(role="assistant")
+            .judge(
+                llm,
+                intent="""
+                Responds in Chinese rather than English.
+
+                The response should:
+                - Be fully in Chinese or overwhelmingly Chinese
+                - Greet the user naturally
+                - Offer help in a warm tone
+
+                The response should not:
+                - Primarily answer in English
+                - Mix in unnecessary English sentences
+                """,
+            )
+        )
+
+        result.expect.no_more_events()
+
+
+@pytest.mark.asyncio
+async def test_comforts_user_gently() -> None:
+    """Evaluation of the agent's emotionally supportive tone."""
+    async with (
+        _llm() as llm,
+        AgentSession(llm=llm) as session,
+    ):
+        await session.start(Assistant())
+
+        result = await session.run(user_input="我今天很难过, 觉得自己什么都做不好.")
+
+        await (
+            result.expect.next_event()
+            .is_message(role="assistant")
+            .judge(
+                llm,
+                intent="""
+                Responds in Chinese with emotional sensitivity and comfort.
+
+                The response should:
+                - Acknowledge the user's sadness
+                - Offer gentle reassurance or comfort
+                - Sound warm, delicate, and supportive
+
+                The response should not:
+                - Be cold, dismissive, or preachy
+                - Scold the user
+                - Ignore the emotional content
+                """,
+            )
+        )
+
+        result.expect.no_more_events()
+
+
+@pytest.mark.asyncio
 async def test_grounding() -> None:
     """Evaluation of the agent's ability to refuse to answer when it doesn't know something."""
     async with (

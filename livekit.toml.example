@@ -1,0 +1,5 @@
+[project]
+  subdomain = "your-livekit-subdomain"
+
+[agent]
+  id = "CA_replace_with_agent_id"

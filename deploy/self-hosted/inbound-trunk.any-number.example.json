@@ -1,0 +1,10 @@
+{
+  "trunk": {
+    "name": "self-hosted-twiml-inbound-trunk",
+    "numbers": [
+      "+12025550123"
+    ],
+    "authUsername": "twiml_user_001",
+    "authPassword": "twiml_pass_001"
+  }
+}
