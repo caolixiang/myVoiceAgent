@@ -2,7 +2,6 @@ import importlib.util
 import sys
 from pathlib import Path
 
-
 AGENT_PATH = Path(__file__).resolve().parents[1] / "src" / "agent.py"
 
 

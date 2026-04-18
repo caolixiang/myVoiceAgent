@@ -30,6 +30,9 @@ where = ["src"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "integration: tests that require external model or network access",
+]
 
 [tool.ruff]
 line-length = 88
@@ -38,6 +41,9 @@ target-version = "py39"
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "B", "A", "C4", "UP", "SIM", "RUF"]
 ignore = ["E501"]  # Line too long (handled by formatter)
+
+[tool.ruff.lint.per-file-ignores]
+"src/agent.py" = ["RUF001"]
 
 [tool.ruff.format]
 quote-style = "double"

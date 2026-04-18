@@ -17,7 +17,7 @@ from livekit.plugins import xai
 logger = logging.getLogger("agent")
 DEFAULT_XAI_VOICE = "Ara"
 INBOUND_CALL_GREETING_INSTRUCTIONS = (
-    "现在有一个电话向你呼入\uFF0C请向电话那头的人打招呼\uFF0C问他是谁，必须说中文\u3002"
+    "现在有一个电话向你呼入\uff0c请向电话那头的人打招呼\uff0c问他是谁，必须说中文\u3002"
 )
 
 load_dotenv(".env.local")
@@ -60,8 +60,7 @@ def get_xai_voice() -> str:
 def get_xai_api_key() -> str:
     api_key = os.getenv("XAI_API_KEY")
     if not api_key:
-        raise RuntimeError(
-            "XAI_API_KEY is required to use the Grok Voice Agent API.")
+        raise RuntimeError("XAI_API_KEY is required to use the Grok Voice Agent API.")
 
     return api_key
 
@@ -102,8 +101,7 @@ def build_room_options() -> room_io.RoomOptions:
         audio_input=room_io.AudioInputOptions(
             noise_cancellation=lambda params: (
                 noise_cancellation.BVCTelephony()
-                if params.participant.kind
-                == rtc.ParticipantKind.PARTICIPANT_KIND_SIP
+                if params.participant.kind == rtc.ParticipantKind.PARTICIPANT_KIND_SIP
                 else noise_cancellation.BVC()
             ),
         ),
@@ -207,8 +205,9 @@ async def my_agent(ctx: JobContext):
     logger.info("agent session started")
 
     participant = await get_or_wait_for_primary_participant(ctx)
-    logger.info("participant joined", extra={
-                "participant_identity": participant.identity})
+    logger.info(
+        "participant joined", extra={"participant_identity": participant.identity}
+    )
     await maybe_greet_participant_first(session, participant)
 
 

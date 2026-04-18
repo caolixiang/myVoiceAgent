@@ -1,7 +1,27 @@
+import os
+
 import pytest
 from livekit.agents import AgentSession, inference, llm
 
 from agent import Assistant
+
+RUN_LIVEKIT_EVALS = os.getenv("RUN_LIVEKIT_EVALS", "").strip().lower() in {
+    "1",
+    "true",
+    "yes",
+    "on",
+}
+
+pytestmark = [
+    pytest.mark.integration,
+    pytest.mark.skipif(
+        not RUN_LIVEKIT_EVALS,
+        reason=(
+            "Set RUN_LIVEKIT_EVALS=1 to run LiveKit-backed eval tests that "
+            "require external model access."
+        ),
+    ),
+]
 
 
 def _llm() -> llm.LLM:
